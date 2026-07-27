@@ -1,0 +1,266 @@
+Enter password: ******
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 8
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> desc student;
+ERROR 1046 (3D000): No database selected
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| csa0502            |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+5 rows in set (0.05 sec)
+
+mysql> use csa0502;
+Database changed
+mysql> desc student;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| regno     | int         | NO   | PRI | NULL    |       |
+| name      | varchar(15) | YES  | UNI | NULL    |       |
+| gender    | char(1)     | YES  |     | NULL    |       |
+| DOB_date  | int         | YES  |     | NULL    |       |
+| Mobile_no | int         | YES  |     | NULL    |       |
+| city      | varchar(10) | YES  |     | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+6 rows in set (0.01 sec)
+
+mysql> desc faculty;
++----------+-------------+------+-----+---------+-------+
+| Field    | Type        | Null | Key | Default | Extra |
++----------+-------------+------+-----+---------+-------+
+| facno    | int         | NO   | PRI | NULL    |       |
+| name     | varchar(20) | YES  |     | NULL    |       |
+| gender   | char(1)     | YES  |     | NULL    |       |
+| dob      | int         | YES  |     | NULL    |       |
+| mobileno | int         | YES  |     | NULL    |       |
+| city     | varchar(10) | YES  |     | NULL    |       |
++----------+-------------+------+-----+---------+-------+
+6 rows in set (0.01 sec)
+
+mysql> desc department;
++----------+-------------+------+-----+---------+-------+
+| Field    | Type        | Null | Key | Default | Extra |
++----------+-------------+------+-----+---------+-------+
+| deptno   | varchar(10) | NO   | PRI | NULL    |       |
+| deptname | varchar(10) | YES  |     | NULL    |       |
+| depthead | varchar(10) | YES  |     | NULL    |       |
++----------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> desc course;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| courseno   | varchar(10) | NO   | PRI | NULL    |       |
+| coursedesc | varchar(10) | YES  |     | NULL    |       |
+| coursetype | char(1)     | YES  |     | NULL    |       |
+| semno      | char(1)     | YES  |     | NULL    |       |
+| hallno     | varchar(4)  | YES  |     | NULL    |       |
+| facno      | varchar(4)  | YES  |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> INSERT INTO table_name
+    -> VALUES (value1, value2, value3, ...);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '...)' at line 2
+mysql> INSERT INTO table_name
+    -> VALUES (value1, value2, value3, ...);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '...)' at line 2
+mysql> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| csa0502            |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+5 rows in set (0.00 sec)
+
+mysql> USE student;
+ERROR 1049 (42000): Unknown database 'student'
+mysql> create database student;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> USE student;
+Database changed
+mysql> SHOW TABLES;
+Empty set (0.02 sec)
+
+mysql> INSERT INTO student
+    -> VALUES
+    -> (101,'Rahul','M','2005-01-15',9876543210,'Chennai'),
+    -> (102,'Aisha','F','2005-03-20',9876543211,'Vellore'),
+    -> (103,'Kiran','M','2004-09-12',9876543212,'Madurai'),
+    -> (104,'Sneha','F','2005-06-18',9876543213,'Salem'),
+    -> (105,'Arjun','M','2004-11-05',9876543214,'Coimbatore');
+ERROR 1146 (42S02): Table 'student.student' doesn't exist
+mysql> use csa0502;
+Database changed
+mysql> show tables;
++-------------------+
+| Tables_in_csa0502 |
++-------------------+
+| course            |
+| department        |
+| faculty           |
+| student           |
++-------------------+
+4 rows in set (0.00 sec)
+
+mysql> INSERT INTO student
+    -> VALUES
+    -> (101,'Rahul','M','2005-01-15',9876543210,'Chennai'),
+    -> (102,'Aisha','F','2005-03-20',9876543211,'Vellore'),
+    -> (103,'Kiran','M','2004-09-12',9876543212,'Madurai'),
+    -> (104,'Sneha','F','2005-06-18',9876543213,'Salem'),
+    -> (105,'Arjun','M','2004-11-05',9876543214,'Coimbatore');
+ERROR 1265 (01000): Data truncated for column 'DOB_date' at row 1
+mysql> CREATE DATABASE dbms_lab;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> USE dbms_lab;
+Database changed
+mysql> CREATE TABLE student (
+    ->     RegNo INT PRIMARY KEY,
+    ->     Name VARCHAR(30),
+    ->     Gender CHAR(1),
+    ->     DOB_date DATE,
+    ->     MobileNo BIGINT,
+    ->     City VARCHAR(30)
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> DESC student;
++----------+-------------+------+-----+---------+-------+
+| Field    | Type        | Null | Key | Default | Extra |
++----------+-------------+------+-----+---------+-------+
+| RegNo    | int         | NO   | PRI | NULL    |       |
+| Name     | varchar(30) | YES  |     | NULL    |       |
+| Gender   | char(1)     | YES  |     | NULL    |       |
+| DOB_date | date        | YES  |     | NULL    |       |
+| MobileNo | bigint      | YES  |     | NULL    |       |
+| City     | varchar(30) | YES  |     | NULL    |       |
++----------+-------------+------+-----+---------+-------+
+6 rows in set (0.01 sec)
+
+mysql> INSERT INTO student
+    -> (RegNo, Name, Gender, DOB_date, MobileNo, City)
+    -> VALUES
+    -> (101,'Rahul','M','2005-01-15',9876543210,'Chennai'),
+    -> (102,'Aisha','F','2005-03-20',9876543211,'Vellore'),
+    -> (103,'Kiran','M','2004-09-12',9876543212,'Madurai'),
+    -> (104,'Sneha','F','2005-06-18',9876543213,'Salem'),
+    -> (105,'Arjun','M','2004-11-05',9876543214,'Coimbatore');
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM student;
++-------+-------+--------+------------+------------+------------+
+| RegNo | Name  | Gender | DOB_date   | MobileNo   | City       |
++-------+-------+--------+------------+------------+------------+
+|   101 | Rahul | M      | 2005-01-15 | 9876543210 | Chennai    |
+|   102 | Aisha | F      | 2005-03-20 | 9876543211 | Vellore    |
+|   103 | Kiran | M      | 2004-09-12 | 9876543212 | Madurai    |
+|   104 | Sneha | F      | 2005-06-18 | 9876543213 | Salem      |
+|   105 | Arjun | M      | 2004-11-05 | 9876543214 | Coimbatore |
++-------+-------+--------+------------+------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> CREATE TABLE faculty (
+    ->     FacNo VARCHAR(5) PRIMARY KEY,
+    ->     FacName VARCHAR(30),
+    ->     Gender CHAR(1),
+    ->     DOB_date DATE,
+    ->     DOJ DATE,
+    ->     MobileNo BIGINT,
+    ->     Dept VARCHAR(20)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> INSERT INTO faculty VALUES
+    -> ('F001','Ramesh','M','1980-02-10','2010-06-15',9876500001,'CSE'),
+    -> ('F002','Priya','F','1985-08-12','2012-07-20',9876500002,'ECE'),
+    -> ('F003','Kumar','M','1978-12-22','2008-01-10',9876500003,'IT');
+Query OK, 3 rows affected (0.02 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM faculty;
++-------+---------+--------+------------+------------+------------+------+
+| FacNo | FacName | Gender | DOB_date   | DOJ        | MobileNo   | Dept |
++-------+---------+--------+------------+------------+------------+------+
+| F001  | Ramesh  | M      | 1980-02-10 | 2010-06-15 | 9876500001 | CSE  |
+| F002  | Priya   | F      | 1985-08-12 | 2012-07-20 | 9876500002 | ECE  |
+| F003  | Kumar   | M      | 1978-12-22 | 2008-01-10 | 9876500003 | IT   |
++-------+---------+--------+------------+------------+------------+------+
+3 rows in set (0.00 sec)
+
+mysql> CREATE TABLE department (
+    ->     DeptNo VARCHAR(5) PRIMARY KEY,
+    ->     DeptName VARCHAR(30),
+    ->     DeptHead VARCHAR(30)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> INSERT INTO department VALUES
+    -> ('D01','CSE','Ramesh'),
+    -> ('D02','ECE','Priya'),
+    -> ('D03','IT','Kumar');
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM department;
++--------+----------+----------+
+| DeptNo | DeptName | DeptHead |
++--------+----------+----------+
+| D01    | CSE      | Ramesh   |
+| D02    | ECE      | Priya    |
+| D03    | IT       | Kumar    |
++--------+----------+----------+
+3 rows in set (0.00 sec)
+
+mysql> CREATE TABLE course (
+    ->     CourseNo VARCHAR(5) PRIMARY KEY,
+    ->     CourseDesc VARCHAR(30),
+    ->     CourseType CHAR(1),
+    ->     SemNo INT,
+    ->     HallNo VARCHAR(10),
+    ->     FacNo VARCHAR(5)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> INSERT INTO course VALUES
+    -> ('C01','DBMS','T',3,'H101','F001'),
+    -> ('C02','DSA','T',3,'H102','F001'),
+    -> ('C03','JAVA','P',3,'H103','F003');
+Query OK, 3 rows affected (0.02 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM course;
++----------+------------+------------+-------+--------+-------+
+| CourseNo | CourseDesc | CourseType | SemNo | HallNo | FacNo |
++----------+------------+------------+-------+--------+-------+
+| C01      | DBMS       | T          |     3 | H101   | F001  |
+| C02      | DSA        | T          |     3 | H102   | F001  |
+| C03      | JAVA       | P          |     3 | H103   | F003  |
++----------+------------+------------+-------+--------+-------+
+3 rows in set (0.00 sec)
+
+mysql>
