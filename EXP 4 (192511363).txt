@@ -1,0 +1,97 @@
+Enter password: ******
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 9
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> USE dbms_lab;
+Database changed
+mysql> SELECT * FROM student;
++-------+-------+--------+------------+------------+------------+
+| RegNo | Name  | Gender | DOB_date   | MobileNo   | City       |
++-------+-------+--------+------------+------------+------------+
+|   101 | Rahul | M      | 2005-01-15 | 9876543210 | Chennai    |
+|   102 | Aisha | F      | 2005-03-20 | 9876543211 | Vellore    |
+|   103 | Kiran | M      | 2004-09-12 | 9876543212 | Madurai    |
+|   104 | Sneha | F      | 2005-06-18 | 9876543213 | Salem      |
+|   105 | Arjun | M      | 2004-11-05 | 9876543214 | Coimbatore |
++-------+-------+--------+------------+------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM faculty;
++-------+---------+--------+------------+------------+------------+------+
+| FacNo | FacName | Gender | DOB_date   | DOJ        | MobileNo   | Dept |
++-------+---------+--------+------------+------------+------------+------+
+| F001  | Ramesh  | M      | 1980-02-10 | 2010-06-15 | 9876500001 | CSE  |
+| F002  | Priya   | F      | 1985-08-12 | 2012-07-20 | 9876500002 | ECE  |
+| F003  | Kumar   | M      | 1978-12-22 | 2008-01-10 | 9876500003 | IT   |
++-------+---------+--------+------------+------------+------------+------+
+3 rows in set (0.00 sec)
+
+mysql> UPDATE student
+    -> SET Name = 'Farman'
+    -> WHERE RegNo = 101;
+Query OK, 1 row affected (0.02 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM student;
++-------+--------+--------+------------+------------+------------+
+| RegNo | Name   | Gender | DOB_date   | MobileNo   | City       |
++-------+--------+--------+------------+------------+------------+
+|   101 | Farman | M      | 2005-01-15 | 9876543210 | Chennai    |
+|   102 | Aisha  | F      | 2005-03-20 | 9876543211 | Vellore    |
+|   103 | Kiran  | M      | 2004-09-12 | 9876543212 | Madurai    |
+|   104 | Sneha  | F      | 2005-06-18 | 9876543213 | Salem      |
+|   105 | Arjun  | M      | 2004-11-05 | 9876543214 | Coimbatore |
++-------+--------+--------+------------+------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> DELETE FROM faculty
+    -> WHERE FacNo = 'F002';
+Query OK, 1 row affected (0.02 sec)
+
+mysql> SELECT * FROM faculty;
++-------+---------+--------+------------+------------+------------+------+
+| FacNo | FacName | Gender | DOB_date   | DOJ        | MobileNo   | Dept |
++-------+---------+--------+------------+------------+------------+------+
+| F001  | Ramesh  | M      | 1980-02-10 | 2010-06-15 | 9876500001 | CSE  |
+| F003  | Kumar   | M      | 1978-12-22 | 2008-01-10 | 9876500003 | IT   |
++-------+---------+--------+------------+------------+------------+------+
+2 rows in set (0.00 sec)
+
+mysql> UPDATE faculty
+    -> SET DOB_date = '1967-01-01'
+    -> WHERE FacName = 'Kumar';
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM faculty;
++-------+---------+--------+------------+------------+------------+------+
+| FacNo | FacName | Gender | DOB_date   | DOJ        | MobileNo   | Dept |
++-------+---------+--------+------------+------------+------------+------+
+| F001  | Ramesh  | M      | 1980-02-10 | 2010-06-15 | 9876500001 | CSE  |
+| F003  | Kumar   | M      | 1967-01-01 | 2008-01-10 | 9876500003 | IT   |
++-------+---------+--------+------------+------------+------------+------+
+2 rows in set (0.00 sec)
+
+mysql> DELETE FROM faculty
+    -> WHERE TIMESTAMPDIFF(YEAR, DOB_date, CURDATE()) > 65;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> SELECT * FROM faculty;
++-------+---------+--------+------------+------------+------------+------+
+| FacNo | FacName | Gender | DOB_date   | DOJ        | MobileNo   | Dept |
++-------+---------+--------+------------+------------+------------+------+
+| F001  | Ramesh  | M      | 1980-02-10 | 2010-06-15 | 9876500001 | CSE  |
+| F003  | Kumar   | M      | 1967-01-01 | 2008-01-10 | 9876500003 | IT   |
++-------+---------+--------+------------+------------+------------+------+
+2 rows in set (0.00 sec)
+
+mysql>
