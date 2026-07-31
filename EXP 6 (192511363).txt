@@ -1,0 +1,174 @@
+Enter password: ******
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 13
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use dbms_lab;
+Database changed
+mysql> CREATE TABLE MARKS
+    -> (
+    ->     RegNo INT,
+    ->     CourseNo VARCHAR(5),
+    ->     Score INT,
+    ->     PRIMARY KEY(RegNo, CourseNo),
+    ->     FOREIGN KEY(RegNo) REFERENCES STUDENT(RegNo),
+    ->     FOREIGN KEY(CourseNo) REFERENCES COURSE(CourseNo)
+    -> );
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> INSERT INTO MARKS VALUES
+    -> (101,'C001',78),
+    -> (102,'C002',65),
+    -> (103,'C001',90),
+    -> (104,'C003',55),
+    -> (105,'C002',82),
+    -> (106,'C001',72),
+    -> (107,'C003',48),
+    -> (108,'C002',88);
+Query OK, 8 rows affected (0.02 sec)
+Records: 8  Duplicates: 0  Warnings: 0
+
+mysql> SELECT CourseDesc, CourseType
+    -> FROM COURSE
+    -> WHERE CourseDesc IN ('Statistics','Programming');
++-------------+------------+
+| CourseDesc  | CourseType |
++-------------+------------+
+| Programming | T          |
+| Statistics  | T          |
++-------------+------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT CourseNo, Score
+    -> FROM MARKS
+    -> WHERE Score BETWEEN 50 AND 80;
++----------+-------+
+| CourseNo | Score |
++----------+-------+
+| C001     |    78 |
+| C002     |    65 |
+| C003     |    55 |
+| C001     |    72 |
++----------+-------+
+4 rows in set (0.01 sec)
+
+mysql> SELECT AVG(Score) AS Average_Mark
+    -> FROM MARKS
+    -> WHERE CourseNo='C002';
++--------------+
+| Average_Mark |
++--------------+
+|      78.3333 |
++--------------+
+1 row in set (0.01 sec)
+
+mysql> SELECT MAX(Score) AS Maximum_Mark,
+    ->        MIN(Score) AS Minimum_Mark
+    -> FROM MARKS
+    -> WHERE CourseNo='C002';
++--------------+--------------+
+| Maximum_Mark | Minimum_Mark |
++--------------+--------------+
+|           88 |           65 |
++--------------+--------------+
+1 row in set (0.01 sec)
+
+mysql> SELECT CourseNo,
+    ->        MAX(Score) AS Maximum_Mark,
+    ->        MIN(Score) AS Minimum_Mark,
+    ->        AVG(Score) AS Average_Mark
+    -> FROM MARKS
+    -> GROUP BY CourseNo;
++----------+--------------+--------------+--------------+
+| CourseNo | Maximum_Mark | Minimum_Mark | Average_Mark |
++----------+--------------+--------------+--------------+
+| C001     |           90 |           72 |      80.0000 |
+| C002     |           88 |           65 |      78.3333 |
+| C003     |           55 |           48 |      51.5000 |
++----------+--------------+--------------+--------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT CourseNo,
+    ->        MAX(Score) AS Maximum_Mark,
+    ->        MIN(Score) AS Minimum_Mark,
+    ->        AVG(Score) AS Average_Mark
+    -> FROM MARKS
+    -> GROUP BY CourseNo;
++----------+--------------+--------------+--------------+
+| CourseNo | Maximum_Mark | Minimum_Mark | Average_Mark |
++----------+--------------+--------------+--------------+
+| C001     |           90 |           72 |      80.0000 |
+| C002     |           88 |           65 |      78.3333 |
+| C003     |           55 |           48 |      51.5000 |
++----------+--------------+--------------+--------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT COURSE.CourseDesc,
+    ->        AVG(MARKS.Score) AS Average_Mark
+    -> FROM COURSE
+    -> JOIN MARKS
+    -> ON COURSE.CourseNo = MARKS.CourseNo
+    -> GROUP BY COURSE.CourseDesc;
++-------------+--------------+
+| CourseDesc  | Average_Mark |
++-------------+--------------+
+| Programming |      80.0000 |
+| Statistics  |      78.3333 |
+| DBMS        |      51.5000 |
++-------------+--------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT SUM(Score) AS Total_Score
+    -> FROM MARKS;
++-------------+
+| Total_Score |
++-------------+
+|         578 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT COURSE.CourseDesc,
+    ->        COUNT(MARKS.RegNo) AS Number_of_Students
+    -> FROM COURSE
+    -> JOIN MARKS
+    -> ON COURSE.CourseNo = MARKS.CourseNo
+    -> GROUP BY COURSE.CourseDesc;
++-------------+--------------------+
+| CourseDesc  | Number_of_Students |
++-------------+--------------------+
+| Programming |                  3 |
+| Statistics  |                  3 |
+| DBMS        |                  2 |
++-------------+--------------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT STUDENT.RegNo,
+    ->        STUDENT.Name,
+    ->        COUNT(MARKS.CourseNo) AS Courses_Registered
+    -> FROM STUDENT
+    -> JOIN MARKS
+    -> ON STUDENT.RegNo = MARKS.RegNo
+    -> GROUP BY STUDENT.RegNo, STUDENT.Name;
++-------+-----------+--------------------+
+| RegNo | Name      | Courses_Registered |
++-------+-----------+--------------------+
+|   101 | Ramesh    |                  1 |
+|   102 | Harish    |                  1 |
+|   103 | Aishwarya |                  1 |
+|   104 | Akash     |                  1 |
+|   105 | Nisha     |                  1 |
+|   106 | Sam       |                  1 |
+|   107 | Rithish   |                  1 |
+|   108 | Priya     |                  1 |
++-------+-----------+--------------------+
+8 rows in set (0.01 sec)
+
+mysql>
