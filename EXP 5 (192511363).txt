@@ -1,0 +1,232 @@
+Enter password: ******
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 12
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| csa0502            |
+| dbms_lab           |
+| information_schema |
+| mysql              |
+| performance_schema |
+| student            |
+| sys                |
++--------------------+
+7 rows in set (0.03 sec)
+
+mysql> drop dbms_lab;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'dbms_lab' at line 1
+mysql> drop database dbms_lab;
+Query OK, 4 rows affected (0.06 sec)
+
+mysql> CREATE DATABASE DBMS_LAB;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> USE DBMS_LAB;
+Database changed
+mysql> show lab;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'lab' at line 1
+mysql> CREATE TABLE STUDENT(
+    ->     RegNo INT PRIMARY KEY,
+    ->     Name VARCHAR(30),
+    ->     Gender CHAR(1),
+    ->     DOB DATE,
+    ->     MobileNo BIGINT,
+    ->     City VARCHAR(30),
+    ->     CourseNo VARCHAR(5)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE FACULTY(
+    ->     FacNo VARCHAR(5) PRIMARY KEY,
+    ->     FacName VARCHAR(30),
+    ->     Gender CHAR(1),
+    ->     DOB DATE,
+    ->     DOJ DATE,
+    ->     MobileNo BIGINT
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE COURSE(
+    ->     CourseNo VARCHAR(5) PRIMARY KEY,
+    ->     CourseDesc VARCHAR(40),
+    ->     CourseType CHAR(1),
+    ->     SemNo INT,
+    ->     HallNo VARCHAR(5),
+    ->     FacNo VARCHAR(5)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> INSERT INTO STUDENT VALUES
+    -> (101,'Ramesh','M','2004-05-15',9876543210,'Salem','C001'),
+    -> (102,'Harish','M','2004-07-18',9876543211,'Chennai','C002'),
+    -> (103,'Aishwarya','F','2005-02-20',9876543212,'Salem','C001'),
+    -> (104,'Akash','M','2004-09-25',9876543213,'Madurai','C003'),
+    -> (105,'Nisha','F','2005-01-11',9876543214,'Salem','C002'),
+    -> (106,'Sam','M','2004-10-12',9876543215,'Coimbatore','C001'),
+    -> (107,'Rithish','M','2005-03-30',9876543216,'Trichy','C003'),
+    -> (108,'Priya','F','2004-08-17',9876543217,'Salem','C002');
+Query OK, 8 rows affected (0.02 sec)
+Records: 8  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO FACULTY VALUES
+    -> ('F001','Mohan','M','1970-04-10','2012-06-01',9876500001),
+    -> ('F002','Kamal','M','1980-05-18','2015-07-12',9876500002),
+    -> ('F003','Ratnam','F','1978-09-20','2010-03-10',9876500003),
+    -> ('F004','Priya','F','1985-12-05','2018-01-15',9876500004);
+Query OK, 4 rows affected (0.02 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO COURSE VALUES
+    -> ('C001','Programming','T',1,'H001','F001'),
+    -> ('C002','Statistics','T',2,'H002','F002'),
+    -> ('C003','DBMS','L',3,'H003','F003');
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> SELECT RegNo, Name, DOB
+    -> FROM STUDENT;
++-------+-----------+------------+
+| RegNo | Name      | DOB        |
++-------+-----------+------------+
+|   101 | Ramesh    | 2004-05-15 |
+|   102 | Harish    | 2004-07-18 |
+|   103 | Aishwarya | 2005-02-20 |
+|   104 | Akash     | 2004-09-25 |
+|   105 | Nisha     | 2005-01-11 |
+|   106 | Sam       | 2004-10-12 |
+|   107 | Rithish   | 2005-03-30 |
+|   108 | Priya     | 2004-08-17 |
++-------+-----------+------------+
+8 rows in set (0.00 sec)
+
+mysql> ^C
+mysql> ;
+ERROR:
+No query specified
+
+mysql> SELECT *
+    -> FROM STUDENT
+    -> WHERE Gender='F';
++-------+-----------+--------+------------+------------+-------+----------+
+| RegNo | Name      | Gender | DOB        | MobileNo   | City  | CourseNo |
++-------+-----------+--------+------------+------------+-------+----------+
+|   103 | Aishwarya | F      | 2005-02-20 | 9876543212 | Salem | C001     |
+|   105 | Nisha     | F      | 2005-01-11 | 9876543214 | Salem | C002     |
+|   108 | Priya     | F      | 2004-08-17 | 9876543217 | Salem | C002     |
++-------+-----------+--------+------------+------------+-------+----------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM STUDENT
+    -> WHERE CourseNo='C001';
++-------+-----------+--------+------------+------------+------------+----------+
+| RegNo | Name      | Gender | DOB        | MobileNo   | City       | CourseNo |
++-------+-----------+--------+------------+------------+------------+----------+
+|   101 | Ramesh    | M      | 2004-05-15 | 9876543210 | Salem      | C001     |
+|   103 | Aishwarya | F      | 2005-02-20 | 9876543212 | Salem      | C001     |
+|   106 | Sam       | M      | 2004-10-12 | 9876543215 | Coimbatore | C001     |
++-------+-----------+--------+------------+------------+------------+----------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM FACULTY
+    -> WHERE DOJ < '2014-11-01';
++-------+---------+--------+------------+------------+------------+
+| FacNo | FacName | Gender | DOB        | DOJ        | MobileNo   |
++-------+---------+--------+------------+------------+------------+
+| F001  | Mohan   | M      | 1970-04-10 | 2012-06-01 | 9876500001 |
+| F003  | Ratnam  | F      | 1978-09-20 | 2010-03-10 | 9876500003 |
++-------+---------+--------+------------+------------+------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM COURSE
+    -> WHERE HallNo <> 'H001';
++----------+------------+------------+-------+--------+-------+
+| CourseNo | CourseDesc | CourseType | SemNo | HallNo | FacNo |
++----------+------------+------------+-------+--------+-------+
+| C002     | Statistics | T          |     2 | H002   | F002  |
+| C003     | DBMS       | L          |     3 | H003   | F003  |
++----------+------------+------------+-------+--------+-------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM STUDENT
+    -> WHERE Name LIKE '%sh';
++-------+---------+--------+------------+------------+---------+----------+
+| RegNo | Name    | Gender | DOB        | MobileNo   | City    | CourseNo |
++-------+---------+--------+------------+------------+---------+----------+
+|   101 | Ramesh  | M      | 2004-05-15 | 9876543210 | Salem   | C001     |
+|   102 | Harish  | M      | 2004-07-18 | 9876543211 | Chennai | C002     |
+|   104 | Akash   | M      | 2004-09-25 | 9876543213 | Madurai | C003     |
+|   107 | Rithish | M      | 2005-03-30 | 9876543216 | Trichy  | C003     |
++-------+---------+--------+------------+------------+---------+----------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM STUDENT
+    -> WHERE Name LIKE '%sh%';
++-------+-----------+--------+------------+------------+---------+----------+
+| RegNo | Name      | Gender | DOB        | MobileNo   | City    | CourseNo |
++-------+-----------+--------+------------+------------+---------+----------+
+|   101 | Ramesh    | M      | 2004-05-15 | 9876543210 | Salem   | C001     |
+|   102 | Harish    | M      | 2004-07-18 | 9876543211 | Chennai | C002     |
+|   103 | Aishwarya | F      | 2005-02-20 | 9876543212 | Salem   | C001     |
+|   104 | Akash     | M      | 2004-09-25 | 9876543213 | Madurai | C003     |
+|   105 | Nisha     | F      | 2005-01-11 | 9876543214 | Salem   | C002     |
+|   107 | Rithish   | M      | 2005-03-30 | 9876543216 | Trichy  | C003     |
++-------+-----------+--------+------------+------------+---------+----------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM STUDENT
+    -> WHERE City LIKE '%Sal%';
++-------+-----------+--------+------------+------------+-------+----------+
+| RegNo | Name      | Gender | DOB        | MobileNo   | City  | CourseNo |
++-------+-----------+--------+------------+------------+-------+----------+
+|   101 | Ramesh    | M      | 2004-05-15 | 9876543210 | Salem | C001     |
+|   103 | Aishwarya | F      | 2005-02-20 | 9876543212 | Salem | C001     |
+|   105 | Nisha     | F      | 2005-01-11 | 9876543214 | Salem | C002     |
+|   108 | Priya     | F      | 2004-08-17 | 9876543217 | Salem | C002     |
++-------+-----------+--------+------------+------------+-------+----------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM STUDENT
+    -> WHERE Name NOT LIKE '______';
++-------+-----------+--------+------------+------------+------------+----------+
+| RegNo | Name      | Gender | DOB        | MobileNo   | City       | CourseNo |
++-------+-----------+--------+------------+------------+------------+----------+
+|   103 | Aishwarya | F      | 2005-02-20 | 9876543212 | Salem      | C001     |
+|   104 | Akash     | M      | 2004-09-25 | 9876543213 | Madurai    | C003     |
+|   105 | Nisha     | F      | 2005-01-11 | 9876543214 | Salem      | C002     |
+|   106 | Sam       | M      | 2004-10-12 | 9876543215 | Coimbatore | C001     |
+|   107 | Rithish   | M      | 2005-03-30 | 9876543216 | Trichy     | C003     |
+|   108 | Priya     | F      | 2004-08-17 | 9876543217 | Salem      | C002     |
++-------+-----------+--------+------------+------------+------------+----------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM STUDENT
+    -> WHERE Name LIKE '%am%';
++-------+--------+--------+------------+------------+------------+----------+
+| RegNo | Name   | Gender | DOB        | MobileNo   | City       | CourseNo |
++-------+--------+--------+------------+------------+------------+----------+
+|   101 | Ramesh | M      | 2004-05-15 | 9876543210 | Salem      | C001     |
+|   106 | Sam    | M      | 2004-10-12 | 9876543215 | Coimbatore | C001     |
++-------+--------+--------+------------+------------+------------+----------+
+2 rows in set (0.00 sec)
+
+mysql>
