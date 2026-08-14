@@ -1,0 +1,111 @@
+mysql>
+mysql> DELIMITER ;
+mysql>
+mysql>
+mysql> -- Calling the procedure and getting the email list
+mysql>
+mysql> SET @email_list = "";
+Query OK, 0 rows affected (0.00 sec)
+
+mysql>
+mysql> CALL build_email_list(@email_list);
+ERROR 1146 (42S02): Table 'csa0502.employees' doesn't exist
+mysql>
+mysql> SELECT @email_list;
++-------------+
+| @email_list |
++-------------+
+|             |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT REPLACE('Hello World', 'World', 'MySQL');
++------------------------------------------+
+| REPLACE('Hello World', 'World', 'MySQL') |
++------------------------------------------+
+| Hello MySQL                              |
++------------------------------------------+
+1 row in set (0.04 sec)
+
+mysql>
+mysql> SELECT REPEAT('MySQL ', 3);
++---------------------+
+| REPEAT('MySQL ', 3) |
++---------------------+
+| MySQL MySQL MySQL   |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> SELECT REVERSE('MySQL');
++------------------+
+| REVERSE('MySQL') |
++------------------+
+| LQSyM            |
++------------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> SELECT RIGHT('Database', 4);
++----------------------+
+| RIGHT('Database', 4) |
++----------------------+
+| base                 |
++----------------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> SELECT LEFT('Database', 4);
++---------------------+
+| LEFT('Database', 4) |
++---------------------+
+| Data                |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> SELECT RPAD('SQL', 8, '*');
++---------------------+
+| RPAD('SQL', 8, '*') |
++---------------------+
+| SQL*****            |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> SELECT LPAD('SQL', 8, '*');
++---------------------+
+| LPAD('SQL', 8, '*') |
++---------------------+
+| *****SQL            |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> SELECT ASCII('A');
++------------+
+| ASCII('A') |
++------------+
+|         65 |
++------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> SELECT BIN(10);
++---------+
+| BIN(10) |
++---------+
+| 1010    |
++---------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> SELECT OCT(10);
++---------+
+| OCT(10) |
++---------+
+| 12      |
++---------+
+1 row in set (0.00 sec)
+
+mysql>

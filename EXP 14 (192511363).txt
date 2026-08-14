@@ -1,0 +1,125 @@
+Enter password: *****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 12
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> CREATE TABLE class (
+    ->     id INT,
+    ->     name VARCHAR(20)
+    -> );
+ERROR 1046 (3D000): No database selected
+mysql> use csa0502;
+Database changed
+mysql> CREATE TABLE class (
+    ->     id INT,
+    ->     name VARCHAR(20)
+    -> );
+Query OK, 0 rows affected (0.11 sec)
+
+mysql> INSERT INTO class VALUES (1,'Arun');
+Query OK, 1 row affected (0.05 sec)
+
+mysql> INSERT INTO class VALUES (2,'Priya');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO class VALUES (3,'Vijay');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO class VALUES (4,'Divya');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO class VALUES (5,'Karthik');
+Query OK, 1 row affected (0.05 sec)
+
+mysql> SELECT * FROM class;
++------+---------+
+| id   | name    |
++------+---------+
+|    1 | Arun    |
+|    2 | Priya   |
+|    3 | Vijay   |
+|    4 | Divya   |
+|    5 | Karthik |
++------+---------+
+5 rows in set (0.00 sec)
+
+mysql> CREATE TABLE class (
+    ->     id INT,
+    ->     name VARCHAR(20)
+    -> );
+ERROR 1050 (42S01): Table 'class' already exists
+mysql>
+mysql> INSERT INTO class VALUES (1,'Arun');
+Query OK, 1 row affected (0.05 sec)
+
+mysql> INSERT INTO class VALUES (2,'Priya');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO class VALUES (3,'Vijay');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO class VALUES (4,'Divya');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO class VALUES (5,'Karthik');
+Query OK, 1 row affected (0.01 sec)
+
+mysql>
+mysql> START TRANSACTION;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql>
+mysql> UPDATE class SET name='Bravo' WHERE id=5;
+Query OK, 2 rows affected (0.00 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+mysql> SAVEPOINT A;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql>
+mysql> INSERT INTO class VALUES (6,'Uppal');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SAVEPOINT B;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql>
+mysql> INSERT INTO class VALUES (7,'Balu');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SAVEPOINT C;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql>
+mysql> ROLLBACK TO B;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql>
+mysql> COMMIT;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> SELECT * FROM class;
++------+-------+
+| id   | name  |
++------+-------+
+|    1 | Arun  |
+|    2 | Priya |
+|    3 | Vijay |
+|    4 | Divya |
+|    5 | Bravo |
+|    1 | Arun  |
+|    2 | Priya |
+|    3 | Vijay |
+|    4 | Divya |
+|    5 | Bravo |
+|    6 | Uppal |
++------+-------+
+11 rows in set (0.00 sec)

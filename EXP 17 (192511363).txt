@@ -1,0 +1,92 @@
+mysql>
+mysql> DELIMITER ;
+mysql> CALL GetFacultyLevel('F001', @level);
+Query OK, 1 row affected (0.05 sec)
+
+mysql> SELECT @level;
++--------+
+| @level |
++--------+
+| GOLD   |
++--------+
+1 row in set (0.00 sec)
+
+mysql> DELIMITER $$
+mysql>
+mysql> CREATE FUNCTION CustomerLevel(credit_limit INT)
+    -> RETURNS VARCHAR(20)
+    -> DETERMINISTIC
+    -> BEGIN
+    ->     DECLARE customer_level VARCHAR(20);
+    ->
+    ->     IF credit_limit > 50000 THEN
+    ->         SET customer_level = 'PLATINUM';
+    ->     ELSEIF credit_limit >= 10000 AND credit_limit <= 50000 THEN
+    ->         SET customer_level = 'GOLD';
+    ->     ELSE
+    ->         SET customer_level = 'SILVER';
+    ->     END IF;
+    ->
+    ->     RETURN customer_level;
+    -> END$$
+Query OK, 0 rows affected (0.05 sec)
+
+mysql>
+mysql> DELIMITER ;
+mysql> SELECT CustomerLevel(60000);
++----------------------+
+| CustomerLevel(60000) |
++----------------------+
+| PLATINUM             |
++----------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT CustomerLevel(30000);
++----------------------+
+| CustomerLevel(30000) |
++----------------------+
+| GOLD                 |
++----------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT CustomerLevel(5000);
++---------------------+
+| CustomerLevel(5000) |
++---------------------+
+| SILVER              |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql> SET @@session.max_sp_recursion_depth = 255;
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> DELIMITER $$
+mysql>
+mysql> CREATE PROCEDURE factorial(
+    ->     IN n INT,
+    ->     OUT result BIGINT
+    -> )
+    -> BEGIN
+    ->     IF n = 0 OR n = 1 THEN
+    ->         SET result = 1;
+    ->     ELSE
+    ->         CALL factorial(n-1, result);
+    ->         SET result = result * n;
+    ->     END IF;
+    -> END$$
+Query OK, 0 rows affected (0.05 sec)
+
+mysql>
+mysql> DELIMITER ;
+mysql> CALL factorial(5, @fact);
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> SELECT @fact;
++-------+
+| @fact |
++-------+
+|   120 |
++-------+
+1 row in set (0.04 sec)
+
+mysql>

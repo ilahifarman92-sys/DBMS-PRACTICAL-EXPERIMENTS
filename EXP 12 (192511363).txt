@@ -1,0 +1,191 @@
+Enter password: *****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 9
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> DELIMITER $$
+mysql>
+mysql> CREATE FUNCTION build_string()
+    -> RETURNS VARCHAR(100)
+    ->
+    -> BEGIN
+    ->
+    -> DECLARE x INT DEFAULT 1;
+    -> DECLARE str VARCHAR(100) DEFAULT '';
+    ->
+    -> WHILE x <= 5 DO
+    -> SET str = CONCAT(str,'Hello ');
+    -> SET x = x + 1;
+    -> END WHILE;
+    ->
+    -> RETURN str;
+    ->
+    -> END$$
+ERROR 1046 (3D000): No database selected
+mysql>
+mysql> DELIMITER ;
+mysql> ;
+ERROR:
+No query specified
+
+mysql> csa0502;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'csa0502' at line 1
+mysql> use csa0502;
+Database changed
+mysql> DELIMITER $$
+mysql>
+mysql> CREATE FUNCTION build_string()
+    -> RETURNS VARCHAR(100)
+    ->
+    -> BEGIN
+    ->
+    -> DECLARE x INT DEFAULT 1;
+    -> DECLARE str VARCHAR(100) DEFAULT '';
+    ->
+    -> WHILE x <= 5 DO
+    -> SET str = CONCAT(str,'Hello ');
+    -> SET x = x + 1;
+    -> END WHILE;
+    ->
+    -> RETURN str;
+    ->
+    -> END$$
+ERROR 1418 (HY000): This function has none of DETERMINISTIC, NO SQL, or READS SQL DATA in its declaration and binary logging is enabled (you *might* want to use the less safe log_bin_trust_function_creators variable)
+mysql>
+mysql> DELIMITER ;
+mysql> DELIMITER $$
+mysql>
+mysql> CREATE FUNCTION build_string()
+    -> RETURNS VARCHAR(100)
+    ->
+    -> BEGIN
+    ->
+    -> DECLARE x INT DEFAULT 1;
+    -> DECLARE str VARCHAR(100) DEFAULT '';
+    ->
+    -> WHILE x <= 5 DO
+    -> SET str = CONCAT(str,'Hello ');
+    -> SET x = x + 1;
+    -> END WHILE;
+    ->
+    -> RETURN str;
+    ->
+    -> END$$
+ERROR 1418 (HY000): This function has none of DETERMINISTIC, NO SQL, or READS SQL DATA in its declaration and binary logging is enabled (you *might* want to use the less safe log_bin_trust_function_creators variable)
+mysql>
+mysql> DELIMITER ;
+mysql>
+mysql> ;
+ERROR:
+No query specified
+
+mysql> -- Program 1
+mysql> DELIMITER $$
+mysql>
+mysql> CREATE FUNCTION build_string()
+    -> RETURNS VARCHAR(100)
+    ->
+    -> BEGIN
+    -> DECLARE x INT DEFAULT 1;
+    -> DECLARE str VARCHAR(100) DEFAULT '';
+    ->
+    -> WHILE x <= 5 DO
+    -> SET str = CONCAT(str,'Hello ');
+    -> SET x = x + 1;
+    -> END WHILE;
+    ->
+    -> RETURN str;
+    -> END$$
+ERROR 1418 (HY000): This function has none of DETERMINISTIC, NO SQL, or READS SQL DATA in its declaration and binary logging is enabled (you *might* want to use the less safe log_bin_trust_function_creators variable)
+mysql>
+mysql> DELIMITER ;
+mysql>
+mysql> SELECT build_string();
+ERROR 1305 (42000): FUNCTION csa0502.build_string does not exist
+mysql>
+mysql> -- Program 2
+mysql> DELIMITER $$
+mysql>
+mysql> CREATE FUNCTION income_check()
+    -> RETURNS INT
+    ->
+    -> BEGIN
+    -> DECLARE income INT DEFAULT 1000;
+    ->
+    -> REPEAT
+    -> SET income = income + 500;
+    -> UNTIL income >= 4000
+    -> END REPEAT;
+    ->
+    -> RETURN income;
+    -> END$$
+ERROR 1418 (HY000): This function has none of DETERMINISTIC, NO SQL, or READS SQL DATA in its declaration and binary logging is enabled (you *might* want to use the less safe log_bin_trust_function_creators variable)
+mysql>
+mysql> DELIMITER ;
+mysql>
+mysql> SELECT income_check();
+ERROR 1305 (42000): FUNCTION csa0502.income_check does not exist
+mysql> DELIMITER $$
+mysql>
+mysql> CREATE FUNCTION build_string()
+    -> RETURNS VARCHAR(100)
+    -> DETERMINISTIC
+    -> BEGIN
+    ->     DECLARE x INT DEFAULT 1;
+    ->     DECLARE str VARCHAR(100) DEFAULT '';
+    ->
+    ->     WHILE x <= 5 DO
+    ->         SET str = CONCAT(str, 'Hello ');
+    ->         SET x = x + 1;
+    ->     END WHILE;
+    ->
+    ->     RETURN str;
+    -> END$$
+Query OK, 0 rows affected (0.06 sec)
+
+mysql>
+mysql> DELIMITER ;
+mysql> SELECT build_string();
++--------------------------------+
+| build_string()                 |
++--------------------------------+
+| Hello Hello Hello Hello Hello  |
++--------------------------------+
+1 row in set (0.05 sec)
+
+mysql> DELIMITER $$
+mysql>
+mysql> CREATE FUNCTION income_check()
+    -> RETURNS INT
+    -> DETERMINISTIC
+    -> BEGIN
+    ->     DECLARE income INT DEFAULT 1000;
+    ->
+    ->     REPEAT
+    ->         SET income = income + 500;
+    ->     UNTIL income >= 4000
+    ->     END REPEAT;
+    ->
+    ->     RETURN income;
+    -> END$$
+Query OK, 0 rows affected (0.02 sec)
+
+mysql>
+mysql> DELIMITER ;
+mysql> SELECT income_check();
++----------------+
+| income_check() |
++----------------+
+|           4000 |
++----------------+
+1 row in set (0.00 sec)
+
+mysql>

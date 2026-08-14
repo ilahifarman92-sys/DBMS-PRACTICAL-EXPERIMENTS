@@ -1,0 +1,105 @@
+Enter password: *****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 13
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> DELIMITER $$
+mysql>
+mysql> CREATE PROCEDURE GetStudents()
+    -> BEGIN
+    ->     SELECT * FROM student;
+    -> END$$
+ERROR 1046 (3D000): No database selected
+mysql>
+mysql> DELIMITER ;
+mysql> use csa0502;
+Database changed
+mysql> DELIMITER $$
+mysql>
+mysql> CREATE PROCEDURE GetStudents()
+    -> BEGIN
+    ->     SELECT * FROM student;
+    -> END$$
+Query OK, 0 rows affected (0.06 sec)
+
+mysql>
+mysql> DELIMITER ;
+mysql> CALL GetStudents();
++-------+------------+--------+------------+-----------+------------+
+| regno | name       | gender | dob        | mobileno  | city       |
++-------+------------+--------+------------+-----------+------------+
+|   101 | Arun Kumar | M      | 2005-03-15 | 987654321 | Chennai    |
+|   102 | Priya      | F      | 2004-07-22 | 876543210 | Coimbatore |
+|   103 | Karthik    | M      | 2005-01-10 | 765432109 | Madurai    |
+|   104 | Divya      | F      | 2004-11-18 | 654321098 | Salem      |
+|   105 | Rahul      | M      | 2005-09-05 | 543210987 | Trichy     |
++-------+------------+--------+------------+-----------+------------+
+5 rows in set (0.05 sec)
+
+Query OK, 0 rows affected (0.07 sec)
+
+mysql>  DELIMITER $$
+mysql>
+mysql> CREATE PROCEDURE GetFacultyLevel(
+    ->     IN p_facno VARCHAR(4),
+    ->     OUT p_level VARCHAR(20)
+    -> )
+    -> BEGIN
+    ->     DECLARE joining_date DATE;
+    ->
+    ->     SELECT doj
+    ->     INTO joining_date
+    ->     FROM faculty
+    ->     WHERE facno = p_facno;
+    ->
+    ->     IF joining_date < '2010-01-01' THEN
+    ->         SET p_level = 'PLATINUM';
+    ->     ELSEIF joining_date < '2020-01-01' THEN
+    ->         SET p_level = 'GOLD';
+    ->     ELSE
+    ->         SET p_level = 'SILVER';
+    ->     END IF;
+    ->
+    -> END$$
+Query OK, 0 rows affected (0.05 sec)
+
+mysql>
+mysql> DELIMITER ;
+mysql> CALL GetFacultyLevel('F001', @level);
+Query OK, 1 row affected (0.05 sec)
+
+mysql> SELECT @level;
++--------+
+| @level |
++--------+
+| GOLD   |
++--------+
+1 row in set (0.00 sec)
+
+mysql> DELIMITER $$
+mysql>
+mysql> CREATE FUNCTION CustomerLevel(credit_limit INT)
+    -> RETURNS VARCHAR(20)
+    -> DETERMINISTIC
+    -> BEGIN
+    ->     DECLARE customer_level VARCHAR(20);
+    ->
+    ->     IF credit_limit > 50000 THEN
+    ->         SET customer_level = 'PLATINUM';
+    ->     ELSEIF credit_limit >= 10000 AND credit_limit <= 50000 THEN
+    ->         SET customer_level = 'GOLD';
+    ->     ELSE
+    ->         SET customer_level = 'SILVER';
+    ->     END IF;
+    ->
+    ->     RETURN customer_level;
+    -> END$$
+Query OK, 0 rows affected (0.05 sec)
